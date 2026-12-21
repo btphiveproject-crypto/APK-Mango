@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --forest-deep: #080B09;
+    --forest-dark: #121614;
+    --forest-mid: #1C3A2A;
+    --forest-accent: #2D5A3D;
+    --ember-dark: #78350f;
+    --ember-mid: #b45309;
+    --ember-light: #d97706;
+    --ember-gold: #f59e0b;
+    --canvas-light: #F7F7F3;
+    --surface-light: #FFFFFF;
+    --canvas-dark: #080B09;
+    --surface-dark: #111613;
+    --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+    --safe-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+    --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+    --safe-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[dir='rtl'] body,
+  html[dir='rtl'] .font-sans-body {
+    font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html[dir='rtl'] .font-serif-display {
+    font-family: 'Noto Sans Arabic', 'DM Serif Display', Georgia, serif;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-serif-display {
+  font-family: 'DM Serif Display', 'Noto Sans Arabic', Georgia, serif;
+  text-wrap: balance;
+}
+
+.font-sans-body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+
+.copper-gradient {
+  background: linear-gradient(135deg, #92400e 0%, #b45309 38%, #d97706 72%, #f59e0b 100%);
+}
+
+.copper-gradient-subtle {
+  background: linear-gradient(135deg, rgba(146, 64, 14, 0.14) 0%, rgba(217, 119, 6, 0.10) 100%);
+}
+
+.forest-gradient {
+  background: linear-gradient(180deg, rgba(28, 58, 42, 0.45) 0%, rgba(8, 11, 9, 0.96) 100%);
+}
+
+/* Settling motion & accessibility discipline */
+.ease-out-expo {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.bottom-sheet-handle {
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.18);
+  margin: 0.5rem auto 0.25rem;
+}
+
+.dark .bottom-sheet-handle {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* =========================================================
+   MANGOREMA Glassmorphic ("Effet Vitreux") Design System
+   Calibrated for both Daylight Sun & Nocturnal Canopy
+   ========================================================= */
+
+.glass-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 246, 242, 0.72) 0%,
+    rgba(245, 246, 242, 0.84) 45%,
+    rgba(241, 243, 239, 0.92) 100%
+  );
+}
+
+.dark .glass-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 9, 0.64) 0%,
+    rgba(8, 12, 10, 0.78) 45%,
+    rgba(6, 9, 8, 0.90) 100%
+  );
+}
+
+.glass-chrome {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 2px 14px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-chrome {
+  background: rgba(10, 15, 12, 0.84);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    0 6px 20px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  box-shadow:
+    0 4px 18px -10px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(18, 25, 21, 0.86) 0%,
+    rgba(12, 17, 14, 0.82) 100%
+  );
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    0 8px 24px -12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-surface {
+  background: rgba(248, 248, 245, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .glass-surface {
+  background: rgba(255, 255, 255, 0.065);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-modal {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow:
+    0 24px 60px -16px rgba(15, 23, 42, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .glass-modal {
+  background: linear-gradient(
+    155deg,
+    rgba(16, 23, 19, 0.94) 0%,
+    rgba(9, 13, 11, 0.92) 100%
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Leaflet map styles (light & dark compatible) */
+.leaflet-container {
+  background: #e7e5e0 !important;
+  font-family: 'Plus Jakarta Sans', inherit !important;
+  border-radius: inherit;
+}
+
+.dark .leaflet-container {
+  background: #0f1512 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(14px) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(180, 83, 9, 0.28) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18) !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background: rgba(16, 23, 19, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(217, 119, 6, 0.32) !important;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.65) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.dark .leaflet-popup-tip {
+  background: rgba(16, 23, 19, 0.92) !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.dark .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  color: #b45309 !important;
+  border: none !important;
+}
+
+.dark .leaflet-control-zoom-in,
+.dark .leaflet-control-zoom-out {
+  background: rgba(20, 29, 24, 0.82) !important;
+  backdrop-filter: blur(10px) !important;
+  color: #f59e0b !important;
+}
+
+.leaflet-control-zoom-in:hover,
+.leaflet-control-zoom-out:hover {
+  background: #f5f5f4 !important;
+}
+
+.dark .leaflet-control-zoom-in:hover,
+.dark .leaflet-control-zoom-out:hover {
+  background: #24342c !important;
+}
+
+.leaflet-popup-close-button {
+  color: #64748b !important;
+  font-size: 18px !important;
+  padding: 4px 6px !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.dark .leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+
+.leaflet-control-scale-line {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.35) !important;
+  color: #0f172a !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  border-radius: 0 0 4px 4px !important;
+  padding: 1px 5px !important;
+  backdrop-filter: blur(8px);
+}
+
+.dark .leaflet-control-scale-line {
+  background: rgba(12, 18, 15, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Semantic high-contrast Leaflet popup classes for Light & Dark themes */
+.mangorema-popup {
+  min-width: 205px;
+  max-width: 260px;
+  padding: 2px 0;
+  color: #0f172a;
+}
+
+.dark .mangorema-popup {
+  color: #f8fafc;
+}
+
+.mangorema-popup-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.mangorema-popup-title {
+  margin: 2px 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.dark .mangorema-popup-title {
+  color: #ffffff;
+}
+
+.mangorema-popup-desc {
+  margin: 0 0 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #334155;
+}
+
+.dark .mangorema-popup-desc {
+  color: #cbd5e1;
+}
+
+.mangorema-popup-meta {
+  margin: 0 0 5px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #475569;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark .mangorema-popup-meta {
+  color: #94a3b8;
+}
+
+.mangorema-popup-divider {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.dark .mangorema-popup-divider {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.mangorema-popup-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a !important;
+  text-decoration: none;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.dark .mangorema-popup-btn-secondary {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc !important;
+}
+
+.mangorema-popup-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #d97706;
+  color: #080B09 !important;
+  text-decoration: none;
+  border: none;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Hide scrollbar while preserving functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile Status Bar & Bottom Navigation Safe Areas (iOS Notch + Android Edge-to-Edge) */
+.pt-safe {
+  padding-top: var(--safe-top);
+}
+.pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+.px-safe {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.pb-nav-safe {
+  padding-bottom: calc(5rem + var(--safe-bottom));
+}
+.top-safe-toast {
+  top: calc(4rem + var(--safe-top));
+}
+

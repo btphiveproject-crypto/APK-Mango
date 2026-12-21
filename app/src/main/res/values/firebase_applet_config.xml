@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-mangorem-2ef2cbf5-c2c5-42c4-a6aa-3cbd26ba3ac0</string>
+    <string name="recaptcha_site_key" translatable="false">6LdHHE0uAAAAABF3D0yZXs3R-NpgvLUls4SQx91o</string>
+</resources>

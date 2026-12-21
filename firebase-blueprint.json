@@ -1,0 +1,1734 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil utilisateur MANGOREMA synchronisé avec Google Sign-In et statistiques de randonnée.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Identifiant unique Firebase Auth de l'utilisateur."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Nom complet affiché sur le profil."
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Rôle ou niveau écotouriste."
+        },
+        "accountType": {
+          "type": "string",
+          "enum": ["PARTICULIER", "COMMERCE", "PROFESSION_GUIDE"],
+          "description": "Catégorie de profil séparée (Particulier, Commerce ou Profession / Guide)."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Numéro Mobile Money gabonais."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Adresse e-mail vérifiée via Google Sign-In."
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL de la photo de profil."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Courte biographie d'explorateur ou de guide."
+        },
+        "homeCity": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Ville ou province de base au Gabon."
+        },
+        "favoritePark": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Parc national ou réserve de prédilection."
+        },
+        "publicDiscoverable": {
+          "type": "boolean",
+          "description": "Autorise l'affichage du profil public (sans PII) pour recevoir des messages privés."
+        },
+        "totalKm": {
+          "type": "number",
+          "description": "Distance cumulée parcourue en kilomètres."
+        },
+        "totalAscent": {
+          "type": "number",
+          "description": "Dénivelé positif cumulé en mètres."
+        },
+        "stepsCount": {
+          "type": "number",
+          "description": "Nombre total de pas enregistrés."
+        },
+        "subscription": {
+          "type": "string",
+          "enum": ["Gratuit (0 F)", "Starter (500 F)", "Club Medium (1 000 F)", "Pro Expé (2 000 F)"],
+          "description": "Formule d'abonnement MANGOREMA Club."
+        },
+        "favoritePhotoIds": {
+          "type": "array",
+          "description": "Identifiants des photos coup de cœur (max 20)."
+        },
+        "topThreePhotoIds": {
+          "type": "array",
+          "description": "Identifiants des 3 photos mises en valeur en haut du profil (max 3)."
+        },
+        "ecoPoints": {
+          "type": "number",
+          "description": "Points écologiques cumulés via les défis Zéro Déchet."
+        },
+        "zeroWasteExpeditionsCount": {
+          "type": "number",
+          "description": "Nombre d'expéditions réalisées sans laisser de déchets."
+        },
+        "unlockedBadgeIds": {
+          "type": "array",
+          "description": "Identifiants des badges virtuels écologiques débloqués (max 30)."
+        },
+        "phoneVerified": {
+          "type": "boolean",
+          "description": "Indique si le numéro de téléphone de l'utilisateur a été confirmé par code OTP."
+        },
+        "identityVerified": {
+          "type": "boolean",
+          "description": "Indique si le dossier d'identité (CNI/Passeport/Selfie) a été validé par l'administration."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["UNVERIFIED", "PHONE_VERIFIED", "PENDING_REVIEW", "VERIFIED", "REJECTED"],
+          "description": "État global de la vérification de profil et d'identité."
+        },
+        "biometrics": {
+          "type": "object",
+          "description": "Informations physiologiques privées (taille, poids, âge, sexe) saisies dans Paramètres.",
+          "properties": {
+            "heightCm": { "type": "number" },
+            "weightKg": { "type": "number" },
+            "age": { "type": "number" },
+            "gender": { "type": "string", "enum": ["FEMME", "HOMME", "AUTRE", "NON_PRECISE"] },
+            "updatedAtLabel": { "type": "string", "maxLength": 64 }
+          }
+        },
+        "totemAnimal": {
+          "type": "string",
+          "enum": ["panthere_gabon", "elephant_foret", "gorille_plaines", "tortue_luth", "calao_casque", "perroquet_gris"],
+          "description": "Animal totem choisi par l'utilisateur et évoluant avec ses activités MANGOREMA."
+        },
+        "totemNickname": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Surnom personnalisé attribué par l'utilisateur à son animal totem."
+        },
+        "googleFit": {
+          "type": "object",
+          "description": "État de liaison et derniers indicateurs synchronisés depuis Google Fit.",
+          "properties": {
+            "connected": { "type": "boolean" },
+            "lastSyncedLabel": { "type": "string", "maxLength": 64 },
+            "stepsToday": { "type": "number" },
+            "stepsWeekly": { "type": "number" },
+            "distanceKmWeekly": { "type": "number" },
+            "activeMinutesWeekly": { "type": "number" },
+            "caloriesToday": { "type": "number" },
+            "heightCmFromFit": { "type": "number" },
+            "weightKgFromFit": { "type": "number" }
+          }
+        },
+        "socialLinks": {
+          "type": "object",
+          "description": "Comptes Facebook et TikTok liés pour le partage rapide.",
+          "properties": {
+            "facebookConnected": { "type": "boolean" },
+            "facebookHandle": { "type": "string", "maxLength": 80 },
+            "facebookProfileUrl": { "type": "string", "maxLength": 300 },
+            "tiktokConnected": { "type": "boolean" },
+            "tiktokHandle": { "type": "string", "maxLength": 80 },
+            "tiktokProfileUrl": { "type": "string", "maxLength": 300 },
+            "autoHashtags": { "type": "string", "maxLength": 160 }
+          }
+        },
+        "followedFriendUids": {
+          "type": "array",
+          "description": "Identifiants des explorateurs et amis suivis synchronisés dans le cloud (max 50)."
+        },
+        "adFreeUntilMs": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Horodatage epoch ms jusqu'auquel les publicités sont masquées via points d'activité."
+        },
+        "referralCode": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Code d'invitation personnel pour le parrainage d'explorateurs."
+        },
+        "referredByUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Identifiant du parrain ayant invité l'explorateur."
+        },
+        "referredByCode": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Code de parrainage appliqué par l'utilisateur."
+        },
+        "monthlyEcoPoints": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Points d'activité écologique cumulés sur le mois en cours."
+        },
+        "monthlyKey": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Clé mensuelle YYYY-MM du classement inter-parcs."
+        },
+        "monthlyContributionsCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Nombre d'actions écologiques du mois en cours."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": ["uid", "name", "email", "totalKm", "totalAscent", "stepsCount", "subscription", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Billet électronique, location matériel ou réservation guide ANPN appartenant à un utilisateur.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "refNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "eventTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "shuttleIncluded": {
+          "type": "boolean"
+        },
+        "shuttleDetail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tentIncluded": {
+          "type": "boolean"
+        },
+        "guideIncluded": {
+          "type": "boolean"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["AIRTEL", "MOOV", "GHETTOPAY"]
+        },
+        "payerPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["CONFIRMED", "USED"]
+        },
+        "qrCodeSeed": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "refNumber", "eventTitle", "eventDate", "location", "shuttleIncluded", "tentIncluded", "guideIncluded", "totalAmount", "paymentMethod", "payerPhone", "timestamp", "status", "qrCodeSeed", "createdAt"]
+    },
+    "UserIncident": {
+      "title": "UserIncident",
+      "description": "Signalement de danger ou vigilance sentier soumis par un randonneur authentifié.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "enum": ["flood", "wildlife", "trail_blocked", "ranger_station", "medical"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "reportedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "verifiedByANPN": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "type", "title", "description", "lat", "lng", "severity", "reportedAt", "verifiedByANPN", "createdAt"]
+    },
+    "ExpeditionReview": {
+      "title": "ExpeditionReview",
+      "description": "Avis vérifié et note (1-5 étoiles) publié par un randonneur sur une expédition MANGOREMA.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "eventId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 400
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["PUBLIC"]
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "eventId", "userId", "authorName", "rating", "comment", "visibility", "createdAtLabel", "createdAt"]
+    },
+    "EcoChallengeCompletion": {
+      "title": "EcoChallengeCompletion",
+      "description": "Validation d'un défi écologique Zéro Déchet pour une expédition réalisée sans laisser de déchets, attribuant un badge virtuel.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "eventId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "eventTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "parkName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "badgeId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "badgeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "badgeIcon": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "wasteBagReturned": {
+          "type": "boolean"
+        },
+        "leaveNoTracePledge": {
+          "type": "boolean"
+        },
+        "wasteNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "proofPhotoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "proofStoragePath": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ecoPoints": {
+          "type": "number"
+        },
+        "completedAtLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "eventId", "eventTitle", "parkName", "badgeId", "badgeName", "badgeIcon", "wasteBagReturned", "leaveNoTracePledge", "ecoPoints", "completedAtLabel", "createdAt"]
+    },
+    "EcoLogEntry": {
+      "title": "EcoLogEntry",
+      "description": "Observation naturaliste (faune, flore, espèces marines ou oiseaux) consignée dans le Carnet Éco-Log de l'utilisateur.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "speciesName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["FAUNE", "FLORE", "MARINE", "OISEAUX"]
+        },
+        "parkName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "observedAt": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 800
+        },
+        "weatherOrContext": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "speciesName", "category", "parkName", "observedAt", "notes", "createdAt", "updatedAt"]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "Contact Google importé et synchronisé comme proche de confiance pour le partage d'itinéraires et alertes sécurité.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "resourceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "relationTag": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "shareSafetyAlerts": {
+          "type": "boolean"
+        },
+        "shareExpeditionPlans": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "resourceName", "displayName", "shareSafetyAlerts", "shareExpeditionPlans", "createdAt", "updatedAt"]
+    },
+    "CommunityActivity": {
+      "title": "CommunityActivity",
+      "description": "Activité de terrain publiée par un explorateur (randonnée, faune, bivouac ou éco-action) sans PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "parkName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "activityType": { "type": "string", "enum": ["RANDONNEE", "FAUNE", "BIVOUAC", "ECO_ACTION"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "distanceKm": { "type": "number", "minimum": 0, "maximum": 500 },
+        "elevationM": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "authorName", "parkName", "activityType", "title", "description", "visibility", "createdAtLabel", "createdAt"]
+    },
+    "CommunityActivityComment": {
+      "title": "CommunityActivityComment",
+      "description": "Commentaire publié sur l'activité d'un autre utilisateur (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "activityId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "activityId", "userId", "authorName", "text", "visibility", "createdAtLabel", "createdAt"]
+    },
+    "CommunityActivityLike": {
+      "title": "CommunityActivityLike",
+      "description": "Encouragement ('Bravo') unique par utilisateur sur une activité.",
+      "type": "object",
+      "properties": {
+        "activityId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activityId", "userId", "visibility", "createdAt"]
+    },
+    "CommunityChatMessage": {
+      "title": "CommunityChatMessage",
+      "description": "Message envoyé dans un salon du chat communautaire en temps réel (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "roomId": { "type": "string", "enum": ["general", "mondah", "ivindo", "pongara", "cristal"] },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "userId", "authorName", "text", "visibility", "createdAtLabel", "createdAt"]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Commande unifiée (activités, boutique, locations, navettes) vérifiée côté serveur avec commission, caution et état de paiement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "refNumber": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "idempotencyKey": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "itemsSummary": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "itemsJson": { "type": "string", "minLength": 2, "maxLength": 12000 },
+        "itemsSubtotal": { "type": "number", "minimum": 0, "maximum": 50000000 },
+        "deliveryFee": { "type": "number", "minimum": 0, "maximum": 500000 },
+        "depositTotal": { "type": "number", "minimum": 0, "maximum": 50000000 },
+        "platformCommission": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "vendorNetAmount": { "type": "number", "minimum": 0, "maximum": 50000000 },
+        "grandTotalCharged": { "type": "number", "minimum": 0, "maximum": 50000000 },
+        "paymentMethod": { "type": "string", "enum": ["AIRTEL", "MOOV", "GHETTOPAY", "CARD"] },
+        "paymentStatus": { "type": "string", "enum": ["CONFIRMED", "PENDING", "FAILED", "REFUNDED"] },
+        "fulfillmentStatus": {
+          "type": "string",
+          "enum": ["PENDING_VENDOR", "CONFIRMED", "PREPARING", "READY_PICKUP", "IN_DELIVERY", "COMPLETED", "REFUNDED", "CANCELLED"]
+        },
+        "payerLabel": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "deliveryAddress": { "type": "string", "maxLength": 200 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "receiptHash": { "type": "string", "minLength": 6, "maxLength": 128 },
+        "refundReason": { "type": "string", "maxLength": 200 },
+        "refundedAtLabel": { "type": "string", "maxLength": 64 },
+        "pointsDiscountXaf": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "pointsRedeemed": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "pointsTierId": { "type": "string", "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "refNumber", "idempotencyKey", "itemsSummary", "itemsJson",
+        "itemsSubtotal", "deliveryFee", "depositTotal", "platformCommission",
+        "vendorNetAmount", "grandTotalCharged", "paymentMethod", "paymentStatus",
+        "fulfillmentStatus", "payerLabel", "timestamp", "receiptHash", "createdAt", "updatedAt"
+      ]
+    },
+    "VendorListing": {
+      "title": "VendorListing",
+      "description": "Offre publiée par un prestataire, un professionnel terrain ou un magasin (activité, produit boutique ou matériel en location) sans PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ownerRole": { "type": "string", "enum": ["pro", "store"] },
+        "listingKind": { "type": "string", "enum": ["activity", "product", "rental"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "productCategory": {
+          "type": "string",
+          "enum": ["randonnee", "camping", "chaussures_vetements", "optique_photo", "eclairage_gadgets", "lifestyle_mangorema"]
+        },
+        "rentalCategory": {
+          "type": "string",
+          "enum": ["tente", "sac_a_dos", "vtt", "balise_gps", "bivouac"]
+        },
+        "storeId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 100 },
+        "specialtyTag": { "type": "string", "maxLength": 60 },
+        "deliveryAvailable": { "type": "boolean" },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "locationEnabled": { "type": "boolean" },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "price": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "depositAmount": { "type": "number", "minimum": 0, "maximum": 5000000 },
+        "stockOrCapacity": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "specs": { "type": "array", "description": "Caractéristiques techniques et détails produit (max 8)." },
+        "imageUrl": { "type": "string", "maxLength": 1000, "description": "Photo réelle du produit ou matériel téléversée par le commerce." },
+        "imageStoragePath": { "type": "string", "maxLength": 300, "description": "Chemin Firebase Storage de la photo produit." },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED"] },
+        "moderationStatus": {
+          "type": "string",
+          "enum": ["PENDING_REVIEW", "APPROVED", "REJECTED"],
+          "description": "Statut de validation par un modérateur avant mise en ligne dans Équipement."
+        },
+        "moderationReason": { "type": "string", "maxLength": 400 },
+        "moderatedBy": { "type": "string", "maxLength": 160 },
+        "moderatedAtLabel": { "type": "string", "maxLength": 64 },
+        "likesCount": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUserId", "ownerName", "listingKind", "title", "category",
+        "location", "price", "stockOrCapacity", "description", "status",
+        "visibility", "createdAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "ProfessionalProfile": {
+      "title": "ProfessionalProfile",
+      "description": "Fiche publique d'un professionnel outdoor (Guide ANPN, Ornithologue, Botaniste, Pisteur, Photographe, Opérateur ou Autre) sans PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "specialty": {
+          "type": "string",
+          "enum": ["guide_anpn", "ornithologue", "botaniste", "pisteur", "photographe", "ecoguide", "operateur", "autre"]
+        },
+        "customSpecialty": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "anpnCertified": { "type": "boolean" },
+        "anpnLicense": { "type": "string", "maxLength": 60 },
+        "outingsCount": { "type": "integer", "minimum": 0, "maximum": 5000 },
+        "certifications": { "type": "array", "description": "Certifications et agréments (max 8)." },
+        "parks": { "type": "array", "description": "Parcs nationaux et zones couverts (max 10)." },
+        "languages": { "type": "array", "description": "Langues parlées (max 8)." },
+        "expertiseTags": { "type": "array", "description": "Mots-clés d'expertise terrain (max 10)." },
+        "dayRate": { "type": "number", "minimum": 0, "maximum": 5000000 },
+        "availability": { "type": "string", "enum": ["DISPONIBLE", "SUR_DEMANDE_24H", "COMPLET"] },
+        "availabilityNote": { "type": "string", "maxLength": 160 },
+        "availableDates": { "type": "array", "description": "Dates libres au format YYYY-MM-DD (max 31)." },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUserId", "displayName", "specialty", "title", "certifications",
+        "parks", "languages", "expertiseTags", "dayRate", "availability", "bio",
+        "status", "visibility", "createdAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Vitrine publique d'un magasin ou loueur d'équipements outdoor au Gabon (sans PII personnelle).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "storeType": {
+          "type": "string",
+          "enum": ["outdoor_shop", "rental_agency", "optique_photo", "marine_nautique", "multi_sport"]
+        },
+        "cityZone": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pickupAddress": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "openingHours": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "deliveryAvailable": { "type": "boolean" },
+        "deliveryFee": { "type": "number", "minimum": 0, "maximum": 100000 },
+        "deliveryZones": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUserId", "storeName", "storeType", "cityZone", "pickupAddress",
+        "openingHours", "deliveryAvailable", "deliveryFee", "description", "status",
+        "visibility", "createdAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "BusinessSettlementSettings": {
+      "title": "BusinessSettlementSettings",
+      "description": "Paramètres privés de reversement Mobile Money et immatriculation commerciale (strictement isolés par utilisateur).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["professional", "store"] },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "payoutOperator": { "type": "string", "enum": ["AIRTEL", "MOOV", "GHETTOPAY", "BANK"] },
+        "payoutAccountPhone": { "type": "string", "maxLength": 40 },
+        "businessRegNumber": { "type": "string", "maxLength": 64 },
+        "emergencyContact": { "type": "string", "maxLength": 80 },
+        "autoAcceptBookings": { "type": "boolean" },
+        "updatedAtLabel": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "payoutOperator", "payoutAccountPhone", "autoAcceptBookings", "createdAt", "updatedAt"]
+    },
+    "PublicExplorerProfile": {
+      "title": "PublicExplorerProfile",
+      "description": "Annuaire public sans PII (ni e-mail ni téléphone) permettant de découvrir les explorateurs, voir leurs contributions et démarrer un chat privé.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 80 },
+        "accountType": {
+          "type": "string",
+          "enum": ["PARTICULIER", "COMMERCE", "PROFESSION_GUIDE"],
+          "description": "Catégorie publique du profil (Particulier, Commerce ou Profession / Guide)."
+        },
+        "bio": { "type": "string", "maxLength": 400 },
+        "homeCity": { "type": "string", "maxLength": 80 },
+        "favoritePark": { "type": "string", "maxLength": 100 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "totemAnimal": {
+          "type": "string",
+          "enum": [
+            "panthere_gabon",
+            "elephant_foret",
+            "gorille_plaines",
+            "tortue_luth",
+            "calao_casque",
+            "perroquet_gris"
+          ]
+        },
+        "totemNickname": { "type": "string", "maxLength": 32 },
+        "totemStage": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "ecoPoints": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "contributionsCount": { "type": "integer", "minimum": 0, "maximum": 100000 },
+        "isDiscoverable": { "type": "boolean" },
+        "identityVerified": { "type": "boolean" },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["UNVERIFIED", "PHONE_VERIFIED", "PENDING_REVIEW", "VERIFIED", "REJECTED"]
+        },
+        "referralCode": { "type": "string", "maxLength": 32 },
+        "monthlyEcoPoints": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "monthlyKey": { "type": "string", "maxLength": 16 },
+        "monthlyContributionsCount": { "type": "integer", "minimum": 0, "maximum": 100000 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "ecoPoints", "contributionsCount", "isDiscoverable", "visibility", "createdAt", "updatedAt"]
+    },
+    "SiteContribution": {
+      "title": "SiteContribution",
+      "description": "Contribution terrain et photo partagée sur un parc national ou site naturel gabonais (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 1000 },
+        "parkId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "parkName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "zoneLabel": { "type": "string", "maxLength": 120 },
+        "contributionType": { "type": "string", "enum": ["PHOTO", "OBSERVATION", "TRAIL_TIP", "CAMP_INFO"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "authorName", "parkId", "parkName", "contributionType", "title", "description", "visibility", "createdAtLabel", "createdAt"]
+    },
+    "SubmittedSite": {
+      "title": "SubmittedSite",
+      "description": "Nouveau site naturel, hébergement en zone touristique ou site culturel gabonais soumis depuis le profil.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 1000 },
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "siteType": {
+          "type": "string",
+          "enum": [
+            "PARC_NATIONAL",
+            "RESERVE_NATURELLE",
+            "CASCADE_CHUTE",
+            "PLAGE_LAGUNE",
+            "MONTAGNE_SOMMET",
+            "SENTIER_FORET",
+            "MANGROVE_ZONE_HUMIDE",
+            "ECOLODGE_CAMP",
+            "HOTEL",
+            "MAISON_DHOTES",
+            "SITE_CULTUREL"
+          ]
+        },
+        "province": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "locationLabel": { "type": "string", "maxLength": 120 },
+        "touristZoneType": {
+          "type": "string",
+          "enum": ["RESERVE", "ZONE_ACTIVITE_TOURISTIQUE"]
+        },
+        "touristZoneName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Facile", "Modéré", "Difficile"] },
+        "description": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["PENDING_REVIEW", "PUBLISHED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "authorName", "siteName", "siteType", "province", "difficulty", "description", "status", "visibility", "createdAtLabel", "createdAt"]
+    },
+    "DirectChat": {
+      "title": "DirectChat",
+      "description": "Conversation privée 1-à-1 entre deux membres identifiés MANGOREMA (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "participantUids": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "participantAId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "participantBId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "participantAName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "participantBName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "participantAAvatar": { "type": "string", "maxLength": 1000 },
+        "participantBAvatar": { "type": "string", "maxLength": 1000 },
+        "lastMessageText": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "lastMessageSenderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "lastMessageAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantUids", "participantAId", "participantBId", "participantAName", "participantBName", "lastMessageText", "lastMessageSenderId", "lastMessageAtLabel", "createdAt", "updatedAt"]
+    },
+    "DirectChatMessage": {
+      "title": "DirectChatMessage",
+      "description": "Message privé échangé dans une conversation 1-à-1 entre deux participants.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "chatId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "senderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderAvatar": { "type": "string", "maxLength": 1000 },
+        "participantUids": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "text": { "type": "string", "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "senderId", "senderName", "participantUids", "text", "createdAtLabel", "createdAt"]
+    },
+    "IdentityVerification": {
+      "title": "IdentityVerification",
+      "description": "Dossier privé de vérification d'identité et téléphone (strictement isolé : propriétaire + administrateur uniquement).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "applicantName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "applicantEmail": { "type": "string", "maxLength": 160 },
+        "documentType": {
+          "type": "string",
+          "enum": ["CNI_GABON", "PASSEPORT", "PERMIS_CONDUIRE", "CARTE_SEJOUR", "BADGE_ANPN"]
+        },
+        "documentNumber": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "fullNameOnId": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "birthDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "nationality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phoneNumber": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "phoneVerified": { "type": "boolean" },
+        "phoneVerifiedAtLabel": { "type": "string", "maxLength": 64 },
+        "frontPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "frontStoragePath": { "type": "string", "maxLength": 300 },
+        "backPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "backStoragePath": { "type": "string", "maxLength": 300 },
+        "selfiePhotoUrl": { "type": "string", "maxLength": 1000 },
+        "selfieStoragePath": { "type": "string", "maxLength": 300 },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING_REVIEW", "VERIFIED", "REJECTED"]
+        },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "reviewedAtLabel": { "type": "string", "maxLength": 64 },
+        "submittedAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "applicantName", "documentType", "documentNumber",
+        "fullNameOnId", "birthDate", "nationality", "phoneNumber",
+        "phoneVerified", "status", "submittedAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "StoreVisit": {
+      "title": "StoreVisit",
+      "description": "Visite quotidienne d'un magasin virtuel partenaire par un utilisateur identifié (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 160 },
+        "storeId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "storeOwnerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "visitorUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "visitorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "visitorAvatar": { "type": "string", "maxLength": 1000 },
+        "dayKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 16 },
+        "visitCount": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "lastSource": { "type": "string", "enum": ["STOREFRONT", "PRODUCT", "RENTAL"] },
+        "lastItemTitle": { "type": "string", "maxLength": 120 },
+        "visitedAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "storeId", "storeName", "storeOwnerId", "visitorUid", "visitorName",
+        "dayKey", "visitCount", "lastSource", "visitedAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "ListingLike": {
+      "title": "ListingLike",
+      "description": "Like enregistré par un utilisateur sur un produit ou matériel de boutique (visible uniquement par l'auteur du like et le propriétaire du magasin).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 200 },
+        "listingId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "listingTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "listingKind": { "type": "string", "enum": ["activity", "product", "rental"] },
+        "listingPrice": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "listingImageUrl": { "type": "string", "maxLength": 1000 },
+        "storeId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "storeName": { "type": "string", "maxLength": 100 },
+        "storeOwnerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userAvatar": { "type": "string", "maxLength": 1000 },
+        "likedAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "listingId", "listingTitle", "listingKind", "listingPrice",
+        "storeOwnerId", "userId", "userName", "likedAtLabel", "createdAt"
+      ]
+    },
+    "StoreOffer": {
+      "title": "StoreOffer",
+      "description": "Offre promotionnelle personnalisée envoyée par un commerce à un client spécifique sur un de ses produits ou locations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "storeId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "storeOwnerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "recipientUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "recipientAvatar": { "type": "string", "maxLength": 1000 },
+        "listingId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "listingTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "listingKind": { "type": "string", "enum": ["product", "rental"] },
+        "listingImageUrl": { "type": "string", "maxLength": 1000 },
+        "originalPrice": { "type": "number", "minimum": 1, "maximum": 10000000 },
+        "offerPrice": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "discountPercent": { "type": "integer", "minimum": 1, "maximum": 90 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["ACTIVE", "ACCEPTED", "DECLINED", "CANCELLED"] },
+        "validDays": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "expiresAtMs": { "type": "integer", "minimum": 0 },
+        "expiresAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "storeName", "storeOwnerId", "recipientUserId", "recipientName",
+        "listingId", "listingTitle", "listingKind", "originalPrice", "offerPrice",
+        "discountPercent", "message", "status", "validDays", "expiresAtMs",
+        "expiresAtLabel", "createdAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "ActivityLiveLocation": {
+      "title": "ActivityLiveLocation",
+      "description": "Position GPS temps réel partagée par un participant pendant une activité, accessible uniquement par le participant lui-même et les superadmins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 62 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userAvatar": { "type": "string", "maxLength": 1000 },
+        "activityId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "activityTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "parkName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "accuracyM": { "type": "number", "minimum": 0, "maximum": 50000 },
+        "speedKmh": { "type": "number", "minimum": 0, "maximum": 500 },
+        "headingDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "SOS", "ENDED"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "updatedAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "userName", "activityId", "activityTitle", "parkName",
+        "lat", "lng", "status", "updatedAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "UserLocationPrivacy": {
+      "title": "UserLocationPrivacy",
+      "description": "Préférences privées de visibilité de localisation et Mode Fantôme sur la carte (lecture/écriture réservées au propriétaire).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["config"] },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "visibilityMode": { "type": "string", "enum": ["ALL_FRIENDS", "SELECTED_FRIENDS", "NONE"] },
+        "selectedFriendUids": { "type": "array", "maxItems": 50 },
+        "ghostMode": { "type": "boolean" },
+        "ghostDuration": { "type": "string", "enum": ["2H", "4H", "24H", "INDEFINITE"] },
+        "ghostUntilMs": { "type": "integer", "minimum": 0 },
+        "updatedAtLabel": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "visibilityMode", "selectedFriendUids",
+        "ghostMode", "ghostDuration", "ghostUntilMs", "createdAt", "updatedAt"
+      ]
+    },
+    "FriendLocationShare": {
+      "title": "FriendLocationShare",
+      "description": "Dernière position actualisée lors d'un parcours, activité ou challenge, accessible uniquement aux amis autorisés tant que le Mode Fantôme est inactif.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userAvatar": { "type": "string", "maxLength": 1000 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "accuracyM": { "type": "number", "minimum": 0, "maximum": 50000 },
+        "visibilityMode": { "type": "string", "enum": ["ALL_FRIENDS", "SELECTED_FRIENDS", "NONE"] },
+        "ghostActive": { "type": "boolean" },
+        "visibleToUids": { "type": "array", "maxItems": 50 },
+        "lastContextType": { "type": "string", "enum": ["PARCOURS", "ACTIVITE", "CHALLENGE", "MANUAL"] },
+        "lastContextTitle": { "type": "string", "maxLength": 140 },
+        "updatedAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "userName", "lat", "lng", "visibilityMode", "ghostActive",
+        "visibleToUids", "lastContextType", "updatedAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "CommunityTrail": {
+      "title": "CommunityTrail",
+      "description": "Sentier GPS tracé sur la carte par un explorateur (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 1000 },
+        "parkId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "parkName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "difficulty": { "type": "string", "enum": ["Facile", "Modéré", "Sportif"] },
+        "distanceKm": { "type": "number", "minimum": 0, "maximum": 500 },
+        "elevationM": { "type": "number", "minimum": 0, "maximum": 6000 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "points": { "type": "array", "minItems": 2, "maxItems": 80 },
+        "color": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "authorName", "parkId", "parkName", "name",
+        "difficulty", "distanceKm", "description", "points", "color",
+        "visibility", "createdAtLabel", "createdAt"
+      ]
+    },
+    "MapFieldMarker": {
+      "title": "MapFieldMarker",
+      "description": "Signalement géolocalisé de rivière, observation d'animal ou arbre remarquable sur la carte.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 1000 },
+        "kind": { "type": "string", "enum": ["RIVER", "WILDLIFE", "TREE"] },
+        "parkId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "parkName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subLabel": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "authorName", "kind", "parkId", "parkName",
+        "title", "description", "lat", "lng", "visibility",
+        "createdAtLabel", "createdAt"
+      ]
+    },
+    "RangerChatMessage": {
+      "title": "RangerChatMessage",
+      "description": "Message en temps réel entre un explorateur et les écogardes ANPN / agent de support terrain (météo, état des sentiers, observations faune, urgence 1404).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "channelId": {
+          "type": "string",
+          "enum": ["dispatch", "mondah", "ivindo", "pongara", "cristal", "loango", "lope"]
+        },
+        "senderRole": { "type": "string", "enum": ["USER", "RANGER_AGENT", "HUMAN_RANGER"] },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderBadge": { "type": "string", "maxLength": 64 },
+        "topic": { "type": "string", "enum": ["WEATHER", "TRAIL", "WILDLIFE", "EMERGENCY", "GENERAL"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "suggestedPrompts": { "type": "array", "maxItems": 4 },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "channelId", "senderRole", "senderName",
+        "topic", "text", "createdAtLabel", "createdAt"
+      ]
+    },
+    "ShuttleSchedule": {
+      "title": "ShuttleSchedule",
+      "description": "Ligne de navette publiée par un transporteur partenaire (lignes locales et provinciales avec arrêts d'embarquement).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "type": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "departurePoint": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "departureHub": { "type": "string", "maxLength": 80 },
+        "destinationHub": { "type": "string", "maxLength": 80 },
+        "pickupStops": { "type": "array", "maxItems": 12 },
+        "pickupStopsDetailJson": { "type": "string", "maxLength": 12000 },
+        "routeCoordsJson": { "type": "string", "maxLength": 6000 },
+        "departureCoords": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "destinationCoords": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "departureTime": { "type": "string", "maxLength": 24 },
+        "returnTime": { "type": "string", "maxLength": 24 },
+        "departureDateIso": { "type": "string", "maxLength": 20 },
+        "price": { "type": "number", "minimum": 0, "maximum": 5000000 },
+        "totalSeats": { "type": "integer", "minimum": 1, "maximum": 80 },
+        "bookedSeats": { "type": "integer", "minimum": 0, "maximum": 80 },
+        "driverName": { "type": "string", "maxLength": 80 },
+        "driverPhone": { "type": "string", "maxLength": 32 },
+        "driverPhoto": { "type": "string", "maxLength": 512 },
+        "vehiclePlate": { "type": "string", "maxLength": 24 },
+        "vehicleType": { "type": "string", "maxLength": 60 },
+        "vehicleStatus": { "type": "string", "enum": ["Confirmé", "Dernières places", "Complet"] },
+        "partnerOwnerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "partnerName": { "type": "string", "maxLength": 80 },
+        "isProvincialRoute": { "type": "boolean" },
+        "gpsTrackingEnabled": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUserId", "type", "model", "departurePoint", "destination",
+        "pickupStops", "pickupStopsDetailJson", "routeCoordsJson",
+        "departureTime", "returnTime", "price", "totalSeats", "bookedSeats",
+        "driverName", "driverPhone", "vehicleStatus", "isProvincialRoute",
+        "gpsTrackingEnabled", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "ShuttleLiveLocation": {
+      "title": "ShuttleLiveLocation",
+      "description": "Position GPS temps réel du chauffeur de navette activée 30 minutes avant le départ.",
+      "type": "object",
+      "properties": {
+        "shuttleId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "driverUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "driverName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "routeLabel": { "type": "string", "maxLength": 100 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "speedKmh": { "type": "number", "minimum": 0, "maximum": 500 },
+        "headingDeg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "status": { "type": "string", "enum": ["WAITING", "BOARDING", "EN_ROUTE", "ARRIVED"] },
+        "departureTimestampMs": { "type": "number", "minimum": 0 },
+        "updatedAtLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAtMs": { "type": "number", "minimum": 0 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shuttleId", "ownerUserId", "driverUserId", "driverName", "routeLabel",
+        "lat", "lng", "status", "updatedAtLabel", "updatedAtMs", "visibility",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "BoardingCheckin": {
+      "title": "BoardingCheckin",
+      "description": "Validation QR Pass d'embarquement navette ou expédition par un transporteur ou guide (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "refNumber": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "targetOwnerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "shuttleId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "eventTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "passengerLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "validatedByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "validatedByName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "method": { "type": "string", "enum": ["QR_CAMERA", "MANUAL_REF", "OFFLINE_SYNC"] },
+        "validatedAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "refNumber", "eventTitle", "passengerLabel", "validatedByUid",
+        "validatedByName", "method", "validatedAtLabel", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "RentalInspection": {
+      "title": "RentalInspection",
+      "description": "État des lieux photo au retrait et au retour d'un équipement loué avec suivi de la restitution de caution.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orderId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "refNumber": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "itemRefId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "itemTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "ownerUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "renterUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "depositAmount": { "type": "number", "minimum": 0, "maximum": 50000000 },
+        "depositStatus": { "type": "string", "enum": ["HELD", "RELEASED", "PARTIAL_RETAINED"] },
+        "retainedAmount": { "type": "number", "minimum": 0, "maximum": 50000000 },
+        "pickupPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "pickupStoragePath": { "type": "string", "maxLength": 300 },
+        "pickupNotes": { "type": "string", "maxLength": 400 },
+        "pickupAtLabel": { "type": "string", "maxLength": 64 },
+        "returnPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "returnStoragePath": { "type": "string", "maxLength": 300 },
+        "returnNotes": { "type": "string", "maxLength": 400 },
+        "returnAtLabel": { "type": "string", "maxLength": 64 },
+        "resolutionNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderId", "refNumber", "itemRefId", "itemTitle", "ownerUserId",
+        "renterUserId", "depositAmount", "depositStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "SafetyCheckinSession": {
+      "title": "SafetyCheckinSession",
+      "description": "Session de check-in de sécurité automatique sur sentier avec alerte des proches de confiance et des écogardes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "trailName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "parkName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "deadlineAtMs": { "type": "number", "minimum": 0 },
+        "deadlineLabel": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["ACTIVE", "CHECKED_IN", "OVERDUE_ALERTED", "CANCELLED"] },
+        "lastLat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lastLng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "notifiedContactCount": { "type": "integer", "minimum": 0, "maximum": 50 },
+        "alertedAtLabel": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "trailName", "parkName", "deadlineAtMs",
+        "deadlineLabel", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "ReferralClaim": {
+      "title": "ReferralClaim",
+      "description": "Suivi d'invitation et d'attribution de points bonus entre parrain et filleul (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "inviteeUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "inviteeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sponsorUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "sponsorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sponsorCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "rewardPoints": { "type": "integer", "minimum": 50, "maximum": 1000 },
+        "status": { "type": "string", "enum": ["PENDING_FIRST_OUTING", "REWARDED"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "rewardedAtLabel": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "inviteeUid", "inviteeName", "sponsorUid", "sponsorName",
+        "sponsorCode", "rewardPoints", "status", "createdAtLabel", "createdAt", "updatedAt"
+      ]
+    },
+    "EcoOrganizationRecord": {
+      "title": "EcoOrganizationRecord",
+      "description": "ONG ou association locale engagée dans la protection des espèces, la préservation, le nettoyage ou le tourisme durable au Gabon (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "acronym": { "type": "string", "minLength": 2, "maxLength": 28 },
+        "name": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "orgKind": { "type": "string", "enum": ["PUBLIC_AGENCY", "INTERNATIONAL_NGO", "LOCAL_NGO", "ASSOCIATION", "COMMUNITY_PROGRAM"] },
+        "pillars": { "type": "array", "minItems": 1, "maxItems": 4 },
+        "missionSummary": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "headquarters": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "activeParkId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "activeZoneLabel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "impactHeadline": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "websiteUrl": { "type": "string", "maxLength": 500 },
+        "activityTitle": { "type": "string", "maxLength": 120 },
+        "activitySchedule": { "type": "string", "maxLength": 80 },
+        "activityPillar": { "type": "string", "enum": ["WILDLIFE_PROTECTION", "ECOLOGY", "CLEANUP", "SUSTAINABLE_TOURISM"] },
+        "createdByUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "acronym", "name", "orgKind", "pillars", "missionSummary",
+        "headquarters", "activeParkId", "activeZoneLabel", "impactHeadline",
+        "createdByUid", "visibility", "createdAtLabel", "createdAt"
+      ]
+    },
+    "EcoOrgParticipation": {
+      "title": "EcoOrgParticipation",
+      "description": "Inscription bénévole d'un explorateur à une action ou campagne d'une ONG / association (sans PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "orgId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "orgAcronym": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "activityId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 48 },
+        "activityTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "participantName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "participantAvatar": { "type": "string", "maxLength": 500 },
+        "roleLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "proofPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "proofStoragePath": { "type": "string", "maxLength": 300 },
+        "ecoPointsAwarded": { "type": "integer", "minimum": 25, "maximum": 250 },
+        "badgeId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "badgeName": { "type": "string", "maxLength": 80 },
+        "monthKey": { "type": "string", "maxLength": 16 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orgId", "orgAcronym", "activityId", "activityTitle",
+        "userId", "participantName", "roleLabel", "visibility", "createdAtLabel", "createdAt"
+      ]
+    },
+    "StoreReview": {
+      "title": "StoreReview",
+      "description": "Avis et notes clients (1-5 étoiles) sur les boutiques et locations d'équipement partenaires.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "targetId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "targetKind": { "type": "string", "enum": ["STORE", "RENTAL"] },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatar": { "type": "string", "maxLength": 500 },
+        "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 400 },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetId", "targetKind", "userId", "authorName", "rating", "comment", "visibility", "createdAtLabel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Document de profil privé et statistiques d'un utilisateur identifié."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Sous-collection des billets, locations et réservations de l'utilisateur."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Sous-collection des commandes unifiées (panier multi-services, achats boutique, locations) avec reçus et statuts."
+    },
+    "/users/{userId}/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/UserIncident" },
+      "description": "Sous-collection des signalements de sentier enregistrés par l'utilisateur."
+    },
+    "/users/{userId}/eco_challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/EcoChallengeCompletion" },
+      "description": "Sous-collection des défis écologiques Zéro Déchet validés et badges virtuels gagnés par l'utilisateur."
+    },
+    "/users/{userId}/eco_logs/{logId}": {
+      "schema": { "$ref": "#/entities/EcoLogEntry" },
+      "description": "Sous-collection du Carnet Éco-Log contenant les observations faune/flore de l'utilisateur."
+    },
+    "/users/{userId}/trusted_contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/TrustedContact" },
+      "description": "Sous-collection des proches importés depuis Google Contacts pour le partage de sécurité et d'expéditions."
+    },
+    "/users/{userId}/business_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettlementSettings" },
+      "description": "Sous-collection privée des paramètres commerciaux et comptes Mobile Money des versions Pro et Magasin."
+    },
+    "/expedition_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ExpeditionReview" },
+      "description": "Avis et notes (1-5 étoiles) publiés par les utilisateurs pour chaque expédition."
+    },
+    "/community_activities/{activityId}": {
+      "schema": { "$ref": "#/entities/CommunityActivity" },
+      "description": "Fil communautaire des activités et sorties publiées par les utilisateurs."
+    },
+    "/community_activities/{activityId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommunityActivityComment" },
+      "description": "Commentaires publiés sur les activités de la communauté."
+    },
+    "/community_activities/{activityId}/likes/{likeUserId}": {
+      "schema": { "$ref": "#/entities/CommunityActivityLike" },
+      "description": "Encouragements (likes) indexés par UID utilisateur sur une activité."
+    },
+    "/community_chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CommunityChatMessage" },
+      "description": "Messages du chat communautaire temps réel par salon."
+    },
+    "/vendor_listings/{listingId}": {
+      "schema": { "$ref": "#/entities/VendorListing" },
+      "description": "Catalogue des offres publiées par les professionnels, prestataires et magasins partenaires."
+    },
+    "/pro_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/ProfessionalProfile" },
+      "description": "Annuaire public des guides, ornithologues, botanistes, pisteurs et professionnels (certifiés ANPN ou indépendants)."
+    },
+    "/pro_reviews/{reviewId}": {
+      "schema": {
+        "title": "ProReview",
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+          "expertId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+          "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+          "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "authorAvatar": { "type": "string", "maxLength": 500 },
+          "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "comment": { "type": "string", "minLength": 3, "maxLength": 400 },
+          "outingDate": { "type": "string", "maxLength": 40 },
+          "visibility": { "type": "string", "enum": ["PUBLIC"] },
+          "createdAtLabel": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "createdAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "expertId", "userId", "authorName", "rating", "comment", "visibility", "createdAtLabel", "createdAt"]
+      },
+      "description": "Notes (1-5 étoiles) et commentaires des voyageurs pour chaque professionnel de l'annuaire."
+    },
+    "/store_profiles/{storeId}": {
+      "schema": { "$ref": "#/entities/StoreProfile" },
+      "description": "Annuaire public des magasins outdoor et agences de location partenaires au Gabon."
+    },
+    "/store_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/StoreReview" },
+      "description": "Avis et notes clients (1-5 étoiles) sur les boutiques et locations d'équipement."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicExplorerProfile" },
+      "description": "Profils publics des explorateurs MANGOREMA (sans PII) pour annuaire communautaire et chat privé."
+    },
+    "/site_contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/SiteContribution" },
+      "description": "Contributions terrain et photos des sites naturels et parcs nationaux du Gabon."
+    },
+    "/submitted_sites/{siteId}": {
+      "schema": { "$ref": "#/entities/SubmittedSite" },
+      "description": "Sites naturels et écotouristiques proposés par les utilisateurs avec type de site."
+    },
+    "/direct_chats/{chatId}": {
+      "schema": { "$ref": "#/entities/DirectChat" },
+      "description": "Conversations privées 1-à-1 entre deux utilisateurs participants."
+    },
+    "/direct_chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectChatMessage" },
+      "description": "Messages privés temps réel d'une conversation 1-à-1."
+    },
+    "/identity_verifications/{userId}": {
+      "schema": { "$ref": "#/entities/IdentityVerification" },
+      "description": "Dossiers privés de confirmation d'identité (CNI, passeport, selfie, téléphone vérifié) accessibles uniquement par le propriétaire et l'administrateur."
+    },
+    "/store_visits/{visitId}": {
+      "schema": { "$ref": "#/entities/StoreVisit" },
+      "description": "Compteur et historique quotidien des visites d'un magasin virtuel par les utilisateurs."
+    },
+    "/listing_likes/{likeId}": {
+      "schema": { "$ref": "#/entities/ListingLike" },
+      "description": "Likes enregistrés par produit, lisibles uniquement par l'auteur du like et le propriétaire du commerce."
+    },
+    "/store_offers/{offerId}": {
+      "schema": { "$ref": "#/entities/StoreOffer" },
+      "description": "Offres personnalisées privées entre un commerce et un client spécifique."
+    },
+    "/users/{userId}/location_privacy/{configId}": {
+      "schema": { "$ref": "#/entities/UserLocationPrivacy" },
+      "description": "Préférences privées de partage de position et Mode Fantôme de l'utilisateur."
+    },
+    "/activity_live_locations/{locationId}": {
+      "schema": { "$ref": "#/entities/ActivityLiveLocation" },
+      "description": "Localisations GPS temps réel des participants pendant les activités (lecture/suivi global réservé aux superadmins)."
+    },
+    "/friend_locations/{userId}": {
+      "schema": { "$ref": "#/entities/FriendLocationShare" },
+      "description": "Position partagée avec les amis choisis, masquée instantanément en Mode Fantôme ou mode Personne."
+    },
+    "/community_trails/{trailId}": {
+      "schema": { "$ref": "#/entities/CommunityTrail" },
+      "description": "Sentiers personnalisés tracés sur la carte par la communauté."
+    },
+    "/map_field_markers/{markerId}": {
+      "schema": { "$ref": "#/entities/MapFieldMarker" },
+      "description": "Signalements géolocalisés de rivières, observations d'animaux et arbres remarquables."
+    },
+    "/users/{userId}/ranger_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RangerChatMessage" },
+      "description": "Fil de messagerie en temps réel avec les écogardes ANPN et l'agent de support parc."
+    },
+    "/shuttle_schedules/{shuttleId}": {
+      "schema": { "$ref": "#/entities/ShuttleSchedule" },
+      "description": "Horaires, arrêts d'embarquement et places restantes des navettes partenaires."
+    },
+    "/shuttle_live_locations/{shuttleId}": {
+      "schema": { "$ref": "#/entities/ShuttleLiveLocation" },
+      "description": "Suivi GPS temps réel du chauffeur de navette H-30."
+    },
+    "/users/{userId}/safety_checkins/{sessionId}": {
+      "schema": { "$ref": "#/entities/SafetyCheckinSession" },
+      "description": "Sessions de check-in de sécurité automatique sur sentier."
+    },
+    "/boarding_checkins/{checkinId}": {
+      "schema": { "$ref": "#/entities/BoardingCheckin" },
+      "description": "Journal d'embarquement et validations QR Pass navettes et expéditions."
+    },
+    "/rental_inspections/{inspectionId}": {
+      "schema": { "$ref": "#/entities/RentalInspection" },
+      "description": "États des lieux photo retrait/retour et traçabilité de restitution des cautions."
+    },
+    "/referral_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ReferralClaim" },
+      "description": "Parrainages d'explorateurs et déclenchement de points bonus dès la première sortie."
+    },
+    "/eco_organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/EcoOrganizationRecord" },
+      "description": "Annuaire participatif des ONG et associations environnementales et écotouristiques au Gabon."
+    },
+    "/eco_org_participations/{participationId}": {
+      "schema": { "$ref": "#/entities/EcoOrgParticipation" },
+      "description": "Participations bénévoles aux campagnes de protection, préservation, nettoyage et tourisme durable."
+    }
+  }
+}
